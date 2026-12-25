@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feliz Navidad, Mi Amor🎄🎁❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #09050d;
+      --gold: #ffd98e;
+      --gold-bright: #fff3cf;
+      --rose: #ff4d7d;
+      --crimson: #c9184a;
+      --glass: rgba(18, 10, 24, 0.72);
+      --glass-border: rgba(255, 224, 168, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #260b1d 0%, #100612 55%, var(--bg-dark) 100%);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #fff;
+      user-select: none;
+    }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Viñeta cinematográfica */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 48%, transparent 48%, rgba(4, 2, 7, 0.72) 100%),
+        linear-gradient(to bottom, rgba(6, 2, 10, 0.45), transparent 20%, transparent 80%, rgba(6, 2, 10, 0.65));
+      z-index: 2;
+    }
+
+    /* Capa de mensaje principal */
+    .message-layer {
+      position: fixed;
+      top: clamp(22px, 6vh, 64px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      width: min(92vw, 760px);
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      filter: drop-shadow(0 6px 24px rgba(255, 196, 110, 0.35));
+    }
+
+    .message-layer.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .message-title {
+      font-family: 'Alex Brush', 'Brush Script MT', cursive;
+      font-size: clamp(2.8rem, 8.5vw, 5.6rem);
+      line-height: 1.02;
+      font-weight: 400;
+      background: linear-gradient(180deg, #fffdf5 0%, #ffe09e 48%, #e49b46 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.02em;
+    }
+
+    .message-subtitle {
+      margin-top: 4px;
+      font-style: italic;
+      font-size: clamp(1.15rem, 3.2vw, 1.9rem);
+      color: #ffdce7;
+      text-shadow: 0 0 18px rgba(255, 77, 125, 0.65);
+    }
+
+    /* Tarjeta romántica final (similar al cierre del video) */
+    .love-modal {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(5, 2, 9, 0.56);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+      z-index: 6;
+    }
+
+    .love-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .love-card {
+      position: relative;
+      width: min(92vw, 430px);
+      padding: clamp(24px, 5vw, 36px) clamp(20px, 5vw, 32px);
+      border-radius: 24px;
+      background: linear-gradient(165deg, rgba(44, 13, 30, 0.92), rgba(15, 7, 19, 0.96));
+      border: 1px solid rgba(255, 214, 145, 0.45);
+      box-shadow:
+        0 0 0 1px rgba(255, 77, 125, 0.2),
+        0 24px 70px rgba(0, 0, 0, 0.75),
+        0 0 55px rgba(255, 138, 165, 0.22);
+      text-align: center;
+      transform: scale(0.92) translateY(14px);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .love-modal.open .love-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .card-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 224, 168, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-bright);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .card-close:hover {
+      transform: scale(1.08);
+      background: rgba(255, 77, 125, 0.25);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+
+    .card-illustration {
+      width: 100%;
+      height: 150px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 224, 168, 0.24);
+      background: radial-gradient(circle at 50% 25%, #3c1830, #160918 80%);
+      display: block;
+    }
+
+    .card-quote {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.1rem, 7vw, 3rem);
+      line-height: 1.05;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .card-sub {
+      font-style: italic;
+      font-size: clamp(1.05rem, 3.6vw, 1.35rem);
+      color: #ffdce7;
+      margin-bottom: 20px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Botón de inicio */
+    .start-overlay {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(168, 28, 76, 0.35), rgba(8, 4, 12, 0.94) 72%);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    .start-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .start-box {
+      text-align: center;
+      max-width: 460px;
+      padding: 36px 28px;
+      border-radius: 28px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(255, 77, 125, 0.16);
+    }
+
+    .start-kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .start-heading {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.8rem, 9vw, 4.3rem);
+      line-height: 1;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+
+    .start-text {
+      font-size: 1.15rem;
+      color: #f3dbe4;
+      margin-bottom: 26px;
+      line-height: 1.45;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #210912;
+      background: linear-gradient(135deg, #fff1c2 0%, #f4be63 55%, #d9822b 100%);
+      box-shadow: 0 10px 32px rgba(255, 198, 102, 0.38);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 40px rgba(255, 206, 120, 0.55);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      cursor: pointer;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 224, 168, 0.42);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-bright);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Controles discretos en esquina */
+    .hud-controls {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      display: flex;
+      gap: 10px;
+      z-index: 5;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .hud-controls.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .hud-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(8px);
+      color: var(--gold-bright);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hud-btn:hover {
+      transform: scale(1.08);
+      border-color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div class="vignette"></div>
+
+  <header class="message-layer" id="messageLayer" aria-live="polite">
+    <h1 class="message-title">Feliz Navidad, mi amor</h1>
+    <p class="message-subtitle">Te amo</p>
+  </header>
+
+  <section class="love-modal" id="loveModal" role="dialog" aria-modal="true" aria-label="Dedicatoria navideña">
+    <div class="love-card">
+      <button class="card-close" id="closeModalBtn" aria-label="Cerrar tarjeta">✕</button>
+      <div class="card-badge">Nochebuena · Para siempre</div>
+      <canvas class="card-illustration" id="cardCanvas" width="360" height="150"></canvas>
+      <p class="card-quote">Eres mi mejor regalo en esta Navidad</p>
+      <p class="card-sub">Te amo hoy, mañana y en cada Navidad.</p>
+      <div class="card-actions">
+        <button class="btn-primary" id="replayBtn">Repetir sorpresa</button>
+        <button class="btn-secondary" id="keepViewingBtn">Seguir viendo el árbol</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="hud-controls" id="hudControls">
+    <button class="hud-btn" id="toggleAudioBtn" title="Música navideña" aria-label="Alternar música">♪</button>
+    <button class="hud-btn" id="openCardBtn" title="Abrir tarjeta" aria-label="Abrir tarjeta romántica">♥</button>
+    <button class="hud-btn" id="restartBtn" title="Reiniciar animación" aria-label="Reiniciar animación">↻</button>
+  </div>
+
+  <div class="start-overlay" id="startOverlay">
+    <div class="start-box">
+      <div class="start-kicker">Felíz Navidad 2026 </div>
+      <div class="start-heading">Para ti, mi amor</div>
+      <p class="start-text">
+        Enciende las luces, escucha la melodía y observa cómo nace nuestro árbol navideño bajo la nieve.
+      </p>
+      <button class="btn-primary" id="startBtn">Abrir</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('scene');
+      const ctx = canvas.getContext('2d');
+      const cardCanvas = document.getElementById('cardCanvas');
+      const cardCtx = cardCanvas.getContext('2d');
+
+      const startOverlay = document.getElementById('startOverlay');
+      const startBtn = document.getElementById('startBtn');
+      const messageLayer = document.getElementById('messageLayer');
+      const loveModal = document.getElementById('loveModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const keepViewingBtn = document.getElementById('keepViewingBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      const restartBtn = document.getElementById('restartBtn');
+      const openCardBtn = document.getElementById('openCardBtn');
+      const toggleAudioBtn = document.getElementById('toggleAudioBtn');
+      const hudControls = document.getElementById('hudControls');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Estado de la secuencia cinematográfica (en segundos)
+      let started = false;
+      let elapsed = 0;
+      let lastTimestamp = 0;
+      let modalShownAutomatically = false;
+      let modalDismissed = false;
+
+      // Partículas y sistemas
+      let snow = [];
+      let treeParticles = [];
+      let ornaments = [];
+      let gifts = [];
+      let fireworks = [];
+      let hearts = [];
+      let embers = [];
+      let nextFireworkTimer = 0.8;
+      let nextHeartTimer = 0.5;
+
+      // Web Audio API: melodía navideña suave (We Wish You a Merry Christmas / arpegio cálido)
+      let audioCtx = null;
+      let musicPlaying = false;
+      let musicTimer = null;
+      let noteIndex = 0;
+
+      const MELODY = [
+        // [frecuencia Hz, duración en beats]
+        [392.00, 1], [523.25, 1], [523.25, 0.5], [587.33, 0.5], [523.25, 0.5], [493.88, 0.5],
+        [440.00, 1], [440.00, 1], [440.00, 1], [587.33, 1], [587.33, 0.5], [659.25, 0.5],
+        [587.33, 0.5], [523.25, 0.5], [493.88, 1], [392.00, 1], [392.00, 1], [659.25, 1],
+        [659.25, 0.5], [698.46, 0.5], [659.25, 0.5], [587.33, 0.5], [523.25, 1], [440.00, 1],
+        [392.00, 0.5], [392.00, 0.5], [440.00, 1], [587.33, 1], [493.88, 1], [523.25, 2]
+      ];
+
+      function initAudio() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playChime(freq, durationSec) {
+        if (!audioCtx || !musicPlaying) return;
+        const now = audioCtx.currentTime;
+
+        const osc = audioCtx.createOscillator();
+        const sub = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(freq * 2, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2200, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 0.95);
+
+        const subGain = audioCtx.createGain();
+        subGain.gain.setValueAtTime(0.012, now);
+        subGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 0.5);
+
+        osc.connect(filter);
+        sub.connect(subGain);
+        subGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        sub.start(now);
+        osc.stop(now + durationSec);
+        sub.stop(now + durationSec);
+      }
+
+      function scheduleMelody() {
+        clearTimeout(musicTimer);
+        if (!musicPlaying) return;
+        const [freq, beats] = MELODY[noteIndex % MELODY.length];
+        const beatMs = 430;
+        playChime(freq, (beats * beatMs) / 1000);
+        noteIndex++;
+        musicTimer = setTimeout(scheduleMelody, beats * beatMs);
+      }
+
+      function toggleMusic(forceState) {
+        initAudio();
+        musicPlaying = typeof forceState === 'boolean' ? forceState : !musicPlaying;
+        toggleAudioBtn.textContent = musicPlaying ? '♪' : '✕';
+        toggleAudioBtn.style.opacity = musicPlaying ? '1' : '0.65';
+        if (musicPlaying) {
+          scheduleMelody();
+        } else {
+          clearTimeout(musicTimer);
+        }
+      }
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildSceneEntities();
+      }
+
+      function getLayout() {
+        const isPortrait = height > width * 1.05;
+        const treeCenterX = width * 0.5;
+        const floorY = height * (isPortrait ? 0.77 : 0.83);
+        const treeHeight = Math.min(height * (isPortrait ? 0.44 : 0.54), width * (isPortrait ? 0.72 : 0.42));
+        const treeTopY = floorY - treeHeight;
+        const treeBaseHalfWidth = treeHeight * 0.46;
+
+        const winW = Math.min(width * (isPortrait ? 0.23 : 0.145), 185);
+        const winH = Math.min(height * (isPortrait ? 0.17 : 0.27), 220);
+        const winX = isPortrait ? width * 0.06 : width * 0.10;
+        const winY = floorY - winH - height * 0.16;
+
+        const hearthW = Math.min(width * (isPortrait ? 0.27 : 0.19), 240);
+        const hearthH = Math.min(height * (isPortrait ? 0.14 : 0.21), 175);
+        const hearthX = isPortrait ? width * 0.94 - hearthW : width * 0.90 - hearthW;
+        const hearthY = floorY - hearthH;
+
+        return {
+          isPortrait,
+          treeCenterX,
+          floorY,
+          treeHeight,
+          treeTopY,
+          treeBaseHalfWidth,
+          winX,
+          winY,
+          winW,
+          winH,
+          hearthX,
+          hearthY,
+          hearthW,
+          hearthH
+        };
+      }
+
+      function buildSceneEntities() {
+        const layout = getLayout();
+
+        // Nieve ambiental
+        const snowCount = Math.min(180, Math.floor((width * height) / 7500));
+        snow = Array.from({ length: snowCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.8 + Math.random() * 2.4,
+          vy: 18 + Math.random() * 38,
+          vx: -10 + Math.random() * 20,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.25 + Math.random() * 0.65
+        }));
+
+        // Partículas del árbol que convergen desde el exterior hacia su posición final
+        const count = Math.min(540, Math.floor(layout.treeHeight * 1.15));
+        const palette = ['#38d996', '#22b573', '#ffd98e', '#ff5d8f', '#fff6d6', '#ff8fab'];
+        treeParticles = Array.from({ length: count }, (_, i) => {
+          const t = Math.pow(Math.random(), 0.82); // 0 arriba, 1 abajo
+          const y = layout.treeTopY + t * layout.treeHeight;
+          const layerWave = 0.82 + 0.18 * Math.sin(t * Math.PI * 11);
+          const halfW = t * layout.treeBaseHalfWidth * layerWave;
+          const offsetX = (Math.random() * 2 - 1) * halfW;
+          const targetX = layout.treeCenterX + offsetX;
+          const angle = Math.random() * Math.PI * 2;
+          const dist = Math.max(width, height) * (0.45 + Math.random() * 0.45);
+          const isRibbon = i % 9 === 0;
+          const isLight = i % 4 === 0;
+
+          return {
+            targetX,
+            targetY: y,
+            startX: layout.treeCenterX + Math.cos(angle) * dist,
+            startY: layout.treeTopY + Math.sin(angle) * dist,
+            delay: t * 2.6 + Math.random() * 0.8,
+            size: isLight ? 2.4 + Math.random() * 2.2 : 1.1 + Math.random() * 1.8,
+            color: isRibbon ? '#ff2a55' : (isLight ? palette[i % palette.length] : (Math.random() > 0.22 ? '#29b872' : '#74e39c')),
+            twinkleSpeed: 2 + Math.random() * 4,
+            twinklePhase: Math.random() * Math.PI * 2,
+            isLight,
+            isRibbon
+          };
+        });
+
+        // Esferas y adornos colgantes
+        const ornamentColors = ['#ff2a55', '#ffd166', '#ff758f', '#f4a261', '#fff3b0'];
+        ornaments = Array.from({ length: 28 }, (_, i) => {
+          const t = 0.16 + (i / 28) * 0.78;
+          const y = layout.treeTopY + t * layout.treeHeight;
+          const halfW = t * layout.treeBaseHalfWidth * 0.84;
+          const x = layout.treeCenterX + ((Math.sin(i * 4.7) * 0.85) * halfW);
+          return {
+            x,
+            y,
+            r: 3.5 + (i % 3) * 1.6,
+            color: ornamentColors[i % ornamentColors.length],
+            appearAt: 2.2 + t * 2.8,
+            phase: Math.random() * Math.PI * 2
+          };
+        });
+
+        // Regalos alrededor de la base del árbol
+        const giftColors = [
+          ['#c9184a', '#ffd98e'],
+          ['#1d4ed8', '#fff3cf'],
+          ['#9d174d', '#fbcfe8'],
+          ['#b45309', '#fef08a'],
+          ['#be123c', '#fde68a']
+        ];
+        const giftCount = layout.isPortrait ? 8 : 11;
+        gifts = Array.from({ length: giftCount }, (_, i) => {
+          const spread = layout.treeBaseHalfWidth * (layout.isPortrait ? 1.12 : 1.25);
+          const norm = (i / (giftCount - 1)) * 2 - 1;
+          const x = layout.treeCenterX + norm * spread + Math.sin(i * 3.1) * 8;
+          const w = 22 + (i % 3) * 10;
+          const h = 18 + ((i + 1) % 3) * 9;
+          const [box, ribbon] = giftColors[i % giftColors.length];
+          return {
+            x,
+            y: layout.floorY - h * 0.5 + (Math.abs(norm) * 8),
+            w,
+            h,
+            box,
+            ribbon,
+            appearAt: 1.5 + Math.abs(norm) * 1.6
+          };
+        });
+
+        embers = Array.from({ length: 24 }, () => ({
+          x: layout.hearthX + layout.hearthW * (0.25 + Math.random() * 0.5),
+          y: layout.hearthY + layout.hearthH * (0.55 + Math.random() * 0.35),
+          vy: 28 + Math.random() * 48,
+          vx: -12 + Math.random() * 24,
+          life: Math.random(),
+          size: 1.5 + Math.random() * 2.5
+        }));
+      }
+
+      function easeOutCubic(x) {
+        return 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+      }
+
+      function spawnFirework() {
+        const layout = getLayout();
+        const x = width * (0.14 + Math.random() * 0.72);
+        const y = height * (0.11 + Math.random() * 0.28);
+        const colors = ['#ffd98e', '#ff5d8f', '#fff3cf', '#ff9ebb', '#ffc857'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const sparks = 34;
+        for (let i = 0; i < sparks; i++) {
+          const angle = (Math.PI * 2 * i) / sparks + (Math.random() - 0.5) * 0.15;
+          const speed = 55 + Math.random() * 145;
+          fireworks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 0,
+            maxLife: 1.1 + Math.random() * 0.6,
+            color,
+            size: 1.6 + Math.random() * 2
+          });
+        }
+      }
+
+      function spawnHeart() {
+        const x = Math.random() * width;
+        hearts.push({
+          x,
+          y: height + 24,
+          vx: -14 + Math.random() * 28,
+          vy: 42 + Math.random() * 36,
+          size: 8 + Math.random() * 11,
+          alpha: 0.35 + Math.random() * 0.5,
+          sway: Math.random() * Math.PI * 2,
+          color: Math.random() > 0.35 ? '#ff4d7d' : '#ff9ebb'
+        });
+      }
+
+      function drawHeartPath(c, x, y, size) {
+        c.beginPath();
+        const topCurveHeight = size * 0.3;
+        c.moveTo(x, y + topCurveHeight);
+        c.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+        c.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.15, x, y + size);
+        c.bezierCurveTo(x, y + (size + topCurveHeight) / 1.15, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+        c.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+        c.closePath();
+      }
+
+      function drawStar(c, cx, cy, spikes, outerR, innerR, rot = 0) {
+        let step = Math.PI / spikes;
+        c.beginPath();
+        for (let i = 0; i < spikes * 2; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const angle = i * step - Math.PI / 2 + rot;
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * r;
+          if (i === 0) c.moveTo(x, y);
+          else c.lineTo(x, y);
+        }
+        c.closePath();
+      }
+
+      function drawRoom(layout, dt) {
+        // Pared cálida con degradado ambiental
+        const wallGrad = ctx.createLinearGradient(0, 0, 0, layout.floorY);
+        wallGrad.addColorStop(0, '#180a1c');
+        wallGrad.addColorStop(0.55, '#2b1024');
+        wallGrad.addColorStop(1, '#1a0b16');
+        ctx.fillStyle = wallGrad;
+        ctx.fillRect(0, 0, width, layout.floorY);
+
+        // Suelo de madera oscura
+        const floorGrad = ctx.createLinearGradient(0, layout.floorY, 0, height);
+        floorGrad.addColorStop(0, '#231018');
+        floorGrad.addColorStop(1, '#090408');
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(0, layout.floorY, width, height - layout.floorY);
+
+        // Alfombra circular iluminada bajo el árbol
+        const rugAlpha = Math.min(1, elapsed / 2.2);
+        ctx.save();
+        ctx.globalAlpha = rugAlpha * 0.9;
+        ctx.beginPath();
+        ctx.ellipse(layout.treeCenterX, layout.floorY + 14, layout.treeBaseHalfWidth * 1.38, 28, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(130, 18, 46, 0.55)';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(255, 224, 168, 0.72)';
+        ctx.stroke();
+        ctx.restore();
+
+        // Ventana con cielo nocturno y luna
+        const { winX, winY, winW, winH } = layout;
+        ctx.save();
+        const skyGrad = ctx.createLinearGradient(winX, winY, winX, winY + winH);
+        skyGrad.addColorStop(0, '#071126');
+        skyGrad.addColorStop(1, '#172d52');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(winX, winY, winW, winH);
+
+        // Luna
+        ctx.beginPath();
+        ctx.arc(winX + winW * 0.72, winY + winH * 0.28, Math.min(winW, winH) * 0.13, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff5d6';
+        ctx.shadowColor = '#ffe7a3';
+        ctx.shadowBlur = 18;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Nieve dentro de la ventana
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(winX, winY, winW, winH);
+        ctx.clip();
+        for (let i = 0; i < 18; i++) {
+          const sx = winX + ((i * 37 + elapsed * 14) % winW);
+          const sy = winY + ((i * 53 + elapsed * 34) % winH);
+          ctx.fillStyle = 'rgba(255,255,255,0.75)';
+          ctx.beginPath();
+          ctx.arc(sx, sy, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Colina nevada
+        ctx.fillStyle = '#dce8ff';
+        ctx.beginPath();
+        ctx.moveTo(winX, winY + winH);
+        ctx.quadraticCurveTo(winX + winW * 0.45, winY + winH * 0.74, winX + winW, winY + winH * 0.85);
+        ctx.lineTo(winX + winW, winY + winH);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Marco de ventana
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = '#5c2c26';
+        ctx.strokeRect(winX, winY, winW, winH);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(winX + winW / 2, winY);
+        ctx.lineTo(winX + winW / 2, winY + winH);
+        ctx.moveTo(winX, winY + winH * 0.56);
+        ctx.lineTo(winX + winW, winY + winH * 0.56);
+        ctx.stroke();
+        ctx.restore();
+
+        // Chimenea con fuego animado
+        const { hearthX, hearthY, hearthW, hearthH } = layout;
+        ctx.save();
+        // Resplandor cálido en la sala
+        const glowGrad = ctx.createRadialGradient(
+          hearthX + hearthW * 0.5, hearthY + hearthH * 0.75, 10,
+          hearthX + hearthW * 0.5, hearthY + hearthH * 0.75, hearthW * 1.45
+        );
+        glowGrad.addColorStop(0, 'rgba(255, 140, 50, 0.35)');
+        glowGrad.addColorStop(1, 'rgba(255, 140, 50, 0)');
+        ctx.fillStyle = glowGrad;
+        ctx.fillRect(hearthX - hearthW, hearthY - hearthH, hearthW * 3, hearthH * 2.5);
+
+        // Estructura de ladrillo
+        ctx.fillStyle = '#4a1c1d';
+        ctx.fillRect(hearthX, hearthY + 16, hearthW, hearthH - 16);
+        // Repisa superior
+        ctx.fillStyle = '#752d26';
+        ctx.fillRect(hearthX - 8, hearthY + 6, hearthW + 16, 16);
+
+        // Interior oscuro del hogar
+        const archX = hearthX + hearthW * 0.18;
+        const archY = hearthY + hearthH * 0.36;
+        const archW = hearthW * 0.64;
+        const archH = hearthH * 0.64;
+        ctx.fillStyle = '#120607';
+        ctx.fillRect(archX, archY, archW, archH);
+
+        // Llamas animadas
+        const flicker = Math.sin(elapsed * 14) * 0.12 + Math.cos(elapsed * 23) * 0.08;
+        for (let i = 0; i < 4; i++) {
+          const fx = archX + archW * (0.2 + i * 0.2);
+          const fh = archH * (0.58 + 0.22 * Math.sin(elapsed * 9 + i * 1.7) + flicker);
+          const grad = ctx.createLinearGradient(fx, archY + archH, fx, archY + archH - fh);
+          grad.addColorStop(0, '#ff4500');
+          grad.addColorStop(0.55, '#ff9f1c');
+          grad.addColorStop(1, '#fff3b0');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(fx - 12, archY + archH);
+          ctx.quadraticCurveTo(fx - 14, archY + archH - fh * 0.6, fx, archY + archH - fh);
+          ctx.quadraticCurveTo(fx + 14, archY + archH - fh * 0.6, fx + 12, archY + archH);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Brasas flotantes
+        for (const e of embers) {
+          e.life += dt * 0.55;
+          if (e.life >= 1) {
+            e.life = 0;
+            e.x = archX + Math.random() * archW;
+            e.y = archY + archH - 6;
+          }
+          const ey = e.y - e.life * (archH * 0.85);
+          const ex = e.x + Math.sin(elapsed * 5 + e.life * 8) * 6;
+          ctx.fillStyle = `rgba(255, 190, 80, ${1 - e.life})`;
+          ctx.beginPath();
+          ctx.arc(ex, ey, e.size * (1 - e.life * 0.5), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawTree(layout) {
+        // Halo mágico detrás del árbol
+        const haloAlpha = Math.min(0.45, elapsed / 7);
+        const halo = ctx.createRadialGradient(
+          layout.treeCenterX, layout.treeTopY + layout.treeHeight * 0.52, 12,
+          layout.treeCenterX, layout.treeTopY + layout.treeHeight * 0.52, layout.treeHeight * 0.68
+        );
+        halo.addColorStop(0, `rgba(255, 217, 142, ${haloAlpha})`);
+        halo.addColorStop(0.5, `rgba(255, 77, 125, ${haloAlpha * 0.32})`);
+        halo.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = halo;
+        ctx.fillRect(0, 0, width, height);
+
+        // Partículas convergentes del árbol
+        for (const p of treeParticles) {
+          const progress = easeOutCubic((elapsed - p.delay) / 1.55);
+          if (progress <= 0) continue;
+
+          const x = p.startX + (p.targetX - p.startX) * progress;
+          const y = p.startY + (p.targetY - p.startY) * progress;
+          const twinkle = 0.65 + 0.35 * Math.sin(elapsed * p.twinkleSpeed + p.twinklePhase);
+
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, progress * 1.4) * twinkle;
+          if (p.isLight || p.isRibbon) {
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = p.isRibbon ? 12 : 8;
+          }
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(x, y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Guirnalda / cinta roja espiral
+        const ribbonProgress = Math.min(1, Math.max(0, (elapsed - 2.4) / 3.4));
+        if (ribbonProgress > 0) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 42, 85, 0.85)';
+          ctx.lineWidth = Math.max(2.2, layout.treeBaseHalfWidth * 0.032);
+          ctx.shadowColor = '#ff2a55';
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          const steps = 110;
+          const maxStep = Math.floor(steps * ribbonProgress);
+          for (let i = 0; i <= maxStep; i++) {
+            const t = i / steps;
+            const y = layout.treeTopY + 18 + t * (layout.treeHeight - 30);
+            const radius = t * layout.treeBaseHalfWidth * 0.88;
+            const x = layout.treeCenterX + Math.sin(t * Math.PI * 9) * radius;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Esferas navideñas
+        for (const o of ornaments) {
+          const a = Math.min(1, Math.max(0, (elapsed - o.appearAt) / 0.7));
+          if (a <= 0) continue;
+          const pulse = 0.85 + 0.15 * Math.sin(elapsed * 3.5 + o.phase);
+          ctx.save();
+          ctx.globalAlpha = a;
+          ctx.shadowColor = o.color;
+          ctx.shadowBlur = 10 * pulse;
+          ctx.fillStyle = o.color;
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.r * a, 0, Math.PI * 2);
+          ctx.fill();
+          // Reflejo
+          ctx.fillStyle = 'rgba(255,255,255,0.65)';
+          ctx.beginPath();
+          ctx.arc(o.x - o.r * 0.3, o.y - o.r * 0.3, o.r * 0.25, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Estrella superior
+        const starProgress = easeOutCubic((elapsed - 4.4) / 1.1);
+        if (starProgress > 0) {
+          const starY = layout.treeTopY - 8;
+          const scale = starProgress * (1 + 0.08 * Math.sin(elapsed * 4));
+          ctx.save();
+          ctx.translate(layout.treeCenterX, starY);
+          ctx.scale(scale, scale);
+          ctx.shadowColor = '#ffd98e';
+          ctx.shadowBlur = 28;
+          drawStar(ctx, 0, 0, 5, 22, 9.5, Math.sin(elapsed * 1.2) * 0.08);
+          ctx.fillStyle = '#fff5cc';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Regalos bajo el árbol
+        for (const g of gifts) {
+          const a = easeOutCubic((elapsed - g.appearAt) / 0.7);
+          if (a <= 0) continue;
+          ctx.save();
+          ctx.globalAlpha = a;
+          const y = g.y + (1 - a) * 28;
+          ctx.fillStyle = g.box;
+          ctx.fillRect(g.x - g.w / 2, y - g.h / 2, g.w, g.h);
+          // Cinta
+          ctx.fillStyle = g.ribbon;
+          ctx.fillRect(g.x - 3, y - g.h / 2, 6, g.h);
+          ctx.fillRect(g.x - g.w / 2, y - 3, g.w, 6);
+          // Moño
+          ctx.beginPath();
+          ctx.arc(g.x - 5, y - g.h / 2 - 2, 4, 0, Math.PI * 2);
+          ctx.arc(g.x + 5, y - g.h / 2 - 2, 4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function drawEffects(dt) {
+        // Nieve global
+        for (const s of snow) {
+          s.y += s.vy * dt;
+          s.x += (s.vx + Math.sin(elapsed * 1.5 + s.phase) * 14) * dt;
+          if (s.y > height + 10) {
+            s.y = -10;
+            s.x = Math.random() * width;
+          }
+          if (s.x < -10) s.x = width + 10;
+          if (s.x > width + 10) s.x = -10;
+
+          ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Fuegos artificiales (a partir de ~5.8s)
+        if (elapsed > 5.8) {
+          nextFireworkTimer -= dt;
+          if (nextFireworkTimer <= 0) {
+            spawnFirework();
+            nextFireworkTimer = 1.1 + Math.random() * 1.5;
+          }
+        }
+
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const f = fireworks[i];
+          f.life += dt;
+          if (f.life >= f.maxLife) {
+            fireworks.splice(i, 1);
+            continue;
+          }
+          f.vy += 42 * dt;
+          f.x += f.vx * dt;
+          f.y += f.vy * dt;
+          const alpha = 1 - f.life / f.maxLife;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.shadowColor = f.color;
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = f.color;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.size * alpha + 0.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Corazones flotantes
+        if (elapsed > 3.5) {
+          nextHeartTimer -= dt;
+          if (nextHeartTimer <= 0) {
+            spawnHeart();
+            nextHeartTimer = 0.65 + Math.random() * 0.9;
+          }
+        }
+
+        for (let i = hearts.length - 1; i >= 0; i--) {
+          const h = hearts[i];
+          h.y -= h.vy * dt;
+          h.x += (h.vx + Math.sin(elapsed * 2 + h.sway) * 20) * dt;
+          if (h.y < -40) {
+            hearts.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = h.alpha * Math.min(1, h.y / 140);
+          ctx.shadowColor = h.color;
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = h.color;
+          drawHeartPath(ctx, h.x, h.y, h.size);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Ilustración interior de la tarjeta romántica (dos muñecos de nieve en canvas)
+      function drawCardIllustration(t) {
+        const w = cardCanvas.width;
+        const h = cardCanvas.height;
+        cardCtx.clearRect(0, 0, w, h);
+
+        // Nieve en tarjeta
+        for (let i = 0; i < 28; i++) {
+          const x = (i * 47 + t * 25) % w;
+          const y = (i * 29 + t * 32) % h;
+          cardCtx.fillStyle = 'rgba(255,255,255,0.65)';
+          cardCtx.beginPath();
+          cardCtx.arc(x, y, 1.5, 0, Math.PI * 2);
+          cardCtx.fill();
+        }
+
+        function snowman(cx, baseY, scale, flip) {
+          cardCtx.save();
+          cardCtx.translate(cx, baseY);
+          cardCtx.scale(scale, scale);
+          cardCtx.fillStyle = '#fff8f5';
+          cardCtx.beginPath();
+          cardCtx.arc(0, -26, 26, 0, Math.PI * 2);
+          cardCtx.arc(0, -64, 18, 0, Math.PI * 2);
+          cardCtx.fill();
+          // Bufanda roja
+          cardCtx.fillStyle = '#e11d48';
+          cardCtx.fillRect(-17, -50, 34, 7);
+          // Ojos y nariz
+          cardCtx.fillStyle = '#1f1024';
+          cardCtx.beginPath();
+          cardCtx.arc(-6, -68, 2.2, 0, Math.PI * 2);
+          cardCtx.arc(6, -68, 2.2, 0, Math.PI * 2);
+          cardCtx.fill();
+          cardCtx.fillStyle = '#fb923c';
+          cardCtx.beginPath();
+          cardCtx.moveTo(flip ? -2 : 2, -64);
+          cardCtx.lineTo(flip ? -15 : 15, -62);
+          cardCtx.lineTo(flip ? -2 : 2, -59);
+          cardCtx.closePath();
+          cardCtx.fill();
+          cardCtx.restore();
+        }
+
+        snowman(w * 0.36, h - 8, 1.05, false);
+        snowman(w * 0.64, h - 8, 1.05, true);
+
+        // Regalo central entre ambos
+        const pulse = 1 + Math.sin(t * 4) * 0.06;
+        cardCtx.save();
+        cardCtx.translate(w * 0.5, h - 34);
+        cardCtx.scale(pulse, pulse);
+        cardCtx.fillStyle = '#be123c';
+        cardCtx.fillRect(-14, -12, 28, 24);
+        cardCtx.fillStyle = '#fde68a';
+        cardCtx.fillRect(-3, -12, 6, 24);
+        cardCtx.fillRect(-14, -3, 28, 6);
+        cardCtx.restore();
+      }
+
+      function loop(timestamp) {
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+        lastTimestamp = timestamp;
+
+        if (started) {
+          elapsed += dt;
+
+          if (elapsed >= 6.2) {
+            messageLayer.classList.add('visible');
+          }
+          if (elapsed >= 12.2 && !modalShownAutomatically && !modalDismissed) {
+            modalShownAutomatically = true;
+            loveModal.classList.add('open');
+          }
+        }
+
+        const layout = getLayout();
+        ctx.clearRect(0, 0, width, height);
+        drawRoom(layout, dt);
+        drawTree(layout);
+        drawEffects(dt);
+
+        if (loveModal.classList.contains('open')) {
+          drawCardIllustration(timestamp / 1000);
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      function startExperience() {
+        started = true;
+        elapsed = 0;
+        fireworks = [];
+        hearts = [];
+        modalShownAutomatically = false;
+        modalDismissed = false;
+        messageLayer.classList.remove('visible');
+        loveModal.classList.remove('open');
+        startOverlay.classList.add('hidden');
+        hudControls.classList.add('visible');
+        buildSceneEntities();
+        toggleMusic(true);
+      }
+
+      startBtn.addEventListener('click', startExperience);
+      restartBtn.addEventListener('click', startExperience);
+      replayBtn.addEventListener('click', startExperience);
+
+      openCardBtn.addEventListener('click', () => {
+        loveModal.classList.add('open');
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        modalDismissed = true;
+        loveModal.classList.remove('open');
+      });
+
+      keepViewingBtn.addEventListener('click', () => {
+        modalDismissed = true;
+        loveModal.classList.remove('open');
+      });
+
+      toggleAudioBtn.addEventListener('click', () => toggleMusic());
+
+      window.addEventListener('resize', resize);
+      resize();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
